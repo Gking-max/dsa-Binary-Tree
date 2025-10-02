@@ -11,8 +11,7 @@ struct BinaryTreeNode {
     BinaryTreeNode(const string& value) {
         data = value;
         left = nullptr;
-        right = nullptr;
-    }
+        right = nullptr;    }
 };
 void preorder(BinaryTreeNode* root) {
     if (root == nullptr) {
@@ -42,4 +41,10 @@ void levelorder(BinaryTreeNode* root) {
     if (root == nullptr) {
         return;
     }
+void freeTree(BinaryTreeNode* root) {
+    if (!root) return;
+    freeTree(root->left);
+    freeTree(root->right);
+    delete root;
+}
 

@@ -11,8 +11,10 @@ struct BinaryTreeNode {
     BinaryTreeNode(const string& value) {
         data = value;
         left = nullptr;
-        right = nullptr;    }
+        right = nullptr;
+    }
 };
+
 void preorder(BinaryTreeNode* root) {
     if (root == nullptr) {
         return;
@@ -21,6 +23,7 @@ void preorder(BinaryTreeNode* root) {
     preorder(root->left);
     preorder(root->right);
 }
+
 void postorder(BinaryTreeNode* root) {
     if (root == nullptr) {
         return;
@@ -29,6 +32,7 @@ void postorder(BinaryTreeNode* root) {
     postorder(root->right);
     cout << root->data << " ";
 }
+
 void inorder(BinaryTreeNode* root) {
     if (root == nullptr) {
         return;
@@ -37,10 +41,30 @@ void inorder(BinaryTreeNode* root) {
     cout << root->data << " ";
     inorder(root->right);
 }
+
 void levelorder(BinaryTreeNode* root) {
     if (root == nullptr) {
         return;
     }
+    
+    queue<BinaryTreeNode*> q;
+    q.push(root);
+    
+    while (!q.empty()) {
+        BinaryTreeNode* current = q.front();
+        q.pop();
+        
+        cout << current->data << " ";
+        
+        if (current->left != nullptr) {
+            q.push(current->left);
+        }
+        if (current->right != nullptr) {
+            q.push(current->right);
+        }
+    }
+}
+
 void freeTree(BinaryTreeNode* root) {
     if (!root) return;
     freeTree(root->left);
@@ -48,3 +72,39 @@ void freeTree(BinaryTreeNode* root) {
     delete root;
 }
 
+int main() {
+    // Build demo tree:
+    //         A
+    //       /   \
+    //      B     C
+    //     / \   /
+    //    D   E F
+
+    BinaryTreeNode* root = new BinaryTreeNode("A");
+    root->left = new BinaryTreeNode("B");
+    root->right = new BinaryTreeNode("C");
+    root->left->left = new BinaryTreeNode("D");
+    root->left->right = new BinaryTreeNode("E");
+    root->right->left = new BinaryTreeNode("F");
+    
+    cout << "In-order:   ";
+    inorder(root);
+    cout << "\n";
+
+    cout << "Pre-order:  ";
+    preorder(root);
+    cout << "\n";
+
+    cout << "Post-order: ";
+    postorder(root);
+    cout << "\n";
+    
+    cout << "Level-order: ";
+    levelorder(root);
+    cout << "\n";
+
+    // Always free dynamically allocated memory
+    freeTree(root);
+
+    return 0;
+}

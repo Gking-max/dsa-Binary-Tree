@@ -38,3 +38,8 @@ void inorder(BinaryTreeNode* root) {
     cout << root->data << " ";
     inorder(root->right);
 }
+void levelorder(BinaryTreeNode* root) {
+    if (root == nullptr) {
+        return;
+    }
+

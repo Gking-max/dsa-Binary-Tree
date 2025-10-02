@@ -30,3 +30,11 @@ void postorder(BinaryTreeNode* root) {
     postorder(root->right);
     cout << root->data << " ";
 }
+void inorder(BinaryTreeNode* root) {
+    if (root == nullptr) {
+        return;
+    }
+    inorder(root->left);
+    cout << root->data << " ";
+    inorder(root->right);
+}
